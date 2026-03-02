@@ -1,0 +1,206 @@
+/* ============================================================
+   OUR STORY SECTION
+============================================================ */
+.about-section {
+    width: 100%;
+    background: #0a0a0a;
+    color: #ffffff;
+    padding: 80px 60px 60px;
+    box-sizing: border-box;
+}
+
+/* ===== TOP ROW: 3 columns ===== */
+.about-top {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1.3fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* ---- Left: "Our Story" title ---- */
+.about-left {
+    padding-top: 4px;
+}
+
+.about-title {
+    font-family: Constantia, 'Book Antiqua', Georgia, serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    margin: 0;
+}
+
+/* ---- Center: big food image ---- */
+.about-center {
+    width: 100%;
+}
+
+.about-main-img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+
+/* ---- Right: text + explore + veg steak card ---- */
+.about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: #cccccc;
+    margin: 0;
+}
+
+/* "EXPLORE MENU →" */
+.explore-link {
+    font-family: 'Hahmlet', serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 4px;
+    display: inline-block;
+    transition: opacity 0.2s;
+}
+
+.explore-link:hover {
+    opacity: 0.65;
+}
+
+/* ---- Mini VEG STEAK card ---- */
+.veg-steak-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 6px;
+    overflow: hidden;
+    padding: 0;
+}
+
+.veg-steak-img {
+    width: 100px;
+    height: 80px;
+    object-fit: cover;
+    flex-shrink: 0;
+    filter: brightness(0.85);
+}
+
+.veg-steak-text {
+    padding: 10px 14px 10px 0;
+}
+
+.veg-steak-text h4 {
+    font-family: 'Hahmlet', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+}
+
+.veg-steak-text p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11.5px;
+    color: #aaaaaa;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ===== BOTTOM TAGLINE ===== */
+.about-bottom {
+    margin-top: 48px;
+    max-width: 360px;
+}
+
+.about-tagline {
+    font-family: Alverata Informal, 'Book Antiqua', Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    font-style: italic;
+    color: #ffffff;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1024px) {
+    .about-top {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+    }
+
+    .about-left {
+        grid-column: 1 / 2;
+    }
+
+    .about-center {
+        grid-column: 1 / 3;
+        grid-row: 2;
+    }
+
+    .about-right {
+        grid-column: 2 / 3;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-section {
+        padding: 60px 30px 50px;
+    }
+
+    .about-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .about-left,
+    .about-center,
+    .about-right {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .about-main-img {
+        height: 280px;
+    }
+
+    .about-tagline {
+        font-size: 28px;
+    }
+
+    .about-title {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-section {
+        padding: 48px 20px 40px;
+    }
+
+    .about-main-img {
+        height: 230px;
+    }
+
+    .about-tagline {
+        font-size: 24px;
+    }
+}

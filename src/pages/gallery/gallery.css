@@ -1,0 +1,171 @@
+/* ============================================================
+   GALLERY SECTION
+============================================================ */
+.gallery-section {
+    width: 100%;
+    background: #0a0a0a;
+    color: #ffffff;
+    padding: 64px 50px 60px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ---- Heading ---- */
+.gallery-heading {
+    font-family: judson, 'Book Antiqua', Georgia, serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: #ffffff;
+    margin: 0 0 28px;
+}
+
+/* ============================================================
+   SCROLLABLE TRACK — 4 images visible at once
+============================================================ */
+.gallery-track {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 4px;
+}
+
+.gallery-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Each tile = (100% - 3 gaps) / 4  →  calc(25% - 7.5px) */
+.gallery-item {
+    flex: 0 0 calc(25% - 7.5px);
+    height: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    position: relative;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease, filter 0.3s ease;
+    pointer-events: none;
+    /* prevent img from blocking click */
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+    filter: brightness(1.08);
+}
+
+/* ============================================================
+   DRAGGABLE PROGRESS BAR
+============================================================ */
+.gallery-progress-bar {
+    position: relative;
+    margin-top: 24px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+.gallery-progress-bar:active {
+    cursor: grabbing;
+}
+
+/* Dark track line */
+.gallery-progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+}
+
+/* Amber fill */
+.gallery-progress-fill {
+    position: absolute;
+    left: 0;
+    height: 2px;
+    background: #c87533;
+    border-radius: 2px;
+    transition: width 0.08s linear;
+    pointer-events: none;
+}
+
+/* Thumb dot */
+.gallery-progress-thumb {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: #c87533;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    transition: left 0.08s linear;
+    pointer-events: none;
+}
+
+.gallery-progress-bar:active .gallery-progress-thumb {
+    transform: translate(-50%, -50%) scale(1.3);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+/* Tablet — show 2 images */
+@media (max-width: 1024px) {
+    .gallery-section {
+        padding: 52px 36px 48px;
+    }
+
+    .gallery-item {
+        flex: 0 0 calc(50% - 5px);
+        height: 260px;
+    }
+}
+
+/* Mobile — show ~1.2 images so user knows it scrolls */
+@media (max-width: 640px) {
+    .gallery-section {
+        padding: 44px 24px 40px;
+    }
+
+    .gallery-heading {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .gallery-item {
+        flex: 0 0 calc(85% - 5px);
+        height: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-section {
+        padding: 36px 18px 32px;
+    }
+
+    .gallery-heading {
+        font-size: 24px;
+    }
+
+    .gallery-item {
+        flex: 0 0 calc(90% - 5px);
+        height: 195px;
+    }
+}
